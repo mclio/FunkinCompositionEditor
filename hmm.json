@@ -1,0 +1,22 @@
+{
+  "dependencies": [
+    {
+      "name": "flixel",
+      "type": "haxelib",
+      "dir": null,
+      "version": "6.2.1"
+    },
+    {
+      "name": "lime",
+      "type": "haxelib",
+      "dir": null,
+      "version": "8.3.2"
+    },
+    {
+      "name": "openfl",
+      "type": "haxelib",
+      "dir": null,
+      "version": "9.5.2"
+    }
+  ]
+}
