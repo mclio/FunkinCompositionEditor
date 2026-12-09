@@ -35,9 +35,9 @@ class UIInterfaceParser
 			{
 				case HFILL_BOX, VFILL_BOX:
 					if (box.type == HFILL_BOX)
-						widthPos = 1;
-					else if (box.type == VFILL_BOX)
 						heightPos = 1;
+					else if (box.type == VFILL_BOX)
+						widthPos = 1;
 
 					xPos = 2;
 					yPos = 3;

@@ -4,22 +4,28 @@ import flixel.group.FlxSpriteContainer;
 
 class UIInterface extends FlxSpriteContainer
 {
-	public var _interface:String;
+	public var id:String;
 
-	public var _data:UIInterfaceData;
+	public var data:UIInterfaceData;
 
-	public function new(_interface:String)
+	public function new(id:String)
 	{
 		super();
 
-		this._interface = _interface;
-		this._data = UIInterfaceParser.parseUIFile(_interface);
+		this.id = id;
+		this.data = UIInterfaceParser.parseUIFile(id);
 
 		parse();
 	}
 
 	public function parse()
 	{
-		for (piece in _data.pieces) {}
+		for (piece in data.pieces)
+		{
+			var sprite = UIInterfacePieceSprite.create(piece);
+
+			if (sprite != null && sprite.exists)
+				add(sprite);
+		}
 	}
 }
