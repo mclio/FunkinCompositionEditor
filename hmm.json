@@ -7,6 +7,13 @@
       "version": "6.2.1"
     },
     {
+      "name": "hxcpp",
+      "type": "git",
+      "dir": null,
+      "ref": "master",
+      "url": "https://github.com/HaxeFoundation/hxcpp"
+    },
+    {
       "name": "lime",
       "type": "haxelib",
       "dir": null,
