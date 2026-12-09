@@ -25,7 +25,9 @@ class UIInterface extends FlxSpriteContainer
 			var sprite = UIInterfacePieceSprite.create(piece);
 
 			if (sprite != null && sprite.exists)
+			{
 				add(sprite);
+			}
 		}
 	}
 }

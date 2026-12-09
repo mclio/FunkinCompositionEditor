@@ -28,8 +28,17 @@ class UIInterfacePieceSprite extends FlxSprite
 				return new HFill_Box(data);
 			case VFILL_BOX:
 				return new VFill_Box(data);
+			case TEXT:
+				return new Text(data);
 		}
 
 		return new UIInterfacePieceSprite(data);
+	}
+
+	public function applyPosition(data:UIInterfacePieceData, multiplier:Float = 1)
+	{
+		if (data.x != null) this.x += data.x * multiplier;
+
+		if (data.y != null) this.y += data.y * multiplier;
 	}
 }

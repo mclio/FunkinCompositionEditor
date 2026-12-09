@@ -1,5 +1,6 @@
 package fce.ui.customui;
 
+import flixel.util.FlxSort;
 import lime.utils.Assets;
 import fce.ui.customui.UIInterfaceData;
 
@@ -15,11 +16,12 @@ class UIInterfaceParser
 	{
 		var pieces:Array<UIInterfacePieceData> = [];
 
-		for (line in text)
+		for (i => line in text)
 		{
 			var split = line.split(' ');
 
 			var box:UIInterfacePieceData = {
+				layer: i,
 				type: split[0],
 			};
 
@@ -30,15 +32,15 @@ class UIInterfaceParser
 				height: null,
 				alignment: null,
 				colour: null,
+				size: null,
+				text: null,
 			};
 
 			switch (box.type)
 			{
 				case HFILL_BOX, VFILL_BOX:
-					if (box.type == VFILL_BOX)
-						pos.width = 1;
-					else if (box.type == HFILL_BOX)
-						pos.height = 1;
+					if (box.type == VFILL_BOX) pos.width = 1;
+					else if (box.type == HFILL_BOX) pos.height = 1;
 
 					pos.x = 2;
 					pos.y = 3;
@@ -58,30 +60,63 @@ class UIInterfaceParser
 
 					pos.colour = 6;
 
+				case TEXT:
+					pos.size = 1;
+					pos.x = 2;
+					pos.y = 3;
+					pos.alignment = 4;
+					pos.text = 5;
+
 				default:
 					trace('Unknown UIInterfacePiece type: ${box.type}');
 					box = null;
 			}
 
-			if (box == null)
-				continue;
+			if (box == null) continue;
 
-			if (pos.width != null)
-				box.width = Std.parseFloat(split[pos.width]);
-			if (pos.height != null)
-				box.height = Std.parseFloat(split[pos.height]);
-			if (pos.x != null)
-				box.x = Std.parseFloat(split[pos.x]);
-			if (pos.y != null)
-				box.y = Std.parseFloat(split[pos.y]);
-			if (pos.alignment != null)
-				box.alignment = split[pos.alignment];
-			if (pos.colour != null)
-				box.colour = split[pos.colour];
+			function applyField(field:String)
+			{
+				final i = Reflect.field(pos, field);
+				if (i != null) Reflect.setField(box, field, split[i]);
+			}
+
+			function applyIntField(field:String)
+			{
+				final i = Reflect.field(pos, field);
+				if (i != null) Reflect.setField(box, field, Std.parseInt(split[i]));
+			}
+
+			function applyFloatField(field:String)
+			{
+				final i = Reflect.field(pos, field);
+				if (i != null) Reflect.setField(box, field, Std.parseFloat(split[i]));
+			}
+
+			function applyTextField(field:String)
+			{
+				final i = Reflect.field(pos, field);
+				if (i != null) Reflect.setField(box, field, [for (index => content in split) if (index >= i) content].join(' '));
+			}
+
+			applyFloatField('width');
+			applyFloatField('height');
+
+			applyFloatField('x');
+			applyFloatField('y');
+
+			applyField('alignment');
+
+			applyField('colour');
+
+			applyIntField('size');
+
+			applyTextField('text');
 
 			trace('${box.type} piece : $box');
 			pieces.push(box);
 		}
+
+		pieces.sort((a, b) -> FlxSort.byValues(FlxSort.ASCENDING, a.layer, b.layer));
 
 		return {pieces: pieces};
 	}

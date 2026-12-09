@@ -31,22 +31,14 @@ class Box extends UIInterfacePieceSprite
 			if (data.alignment == CENTER)
 				screenCenter();
 
-			if (data.x == null)
-				this.x += data.x;
-			if (data.y == null)
-				this.y += data.y;
+			applyPosition(data, 1);
 		}
 		else if (data.alignment == BOTTOM)
 		{
 			setPosition(0, FlxG.height - this.height);
-
-			if (data.x == null)
-				this.x -= data.x;
-			if (data.y == null)
-				this.y -= data.y;
+			applyPosition(data, -1);
 		}
 
-		if (data.colour != null)
-			this.color = FlxColor.fromString(data.colour) ?? 0xFFFFFFFF;
+        color = FlxColor.fromString(data.colour ?? '#ffffffff') ?? 0xFFFFFFFF;
 	}
 }
