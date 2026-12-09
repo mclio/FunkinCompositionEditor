@@ -1,5 +1,6 @@
 package fce.ui.customui.pieces;
 
+import flixel.util.FlxColor;
 import fce.ui.customui.UIInterfaceData.UIIPieceAlignment;
 import flixel.FlxG;
 import fce.ui.customui.UIInterfaceData.UIInterfacePieceData;
@@ -44,5 +45,8 @@ class Box extends UIInterfacePieceSprite
 			if (data.y == null)
 				this.y -= data.y;
 		}
+
+		if (data.colour != null)
+			this.color = FlxColor.fromString(data.colour) ?? 0xFFFFFFFF;
 	}
 }

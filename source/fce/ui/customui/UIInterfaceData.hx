@@ -9,6 +9,8 @@ typedef UIInterfacePieceData =
 {
 	var type:UIIPieceType;
 	
+	var ?colour:String;
+
 	var ?width:Float;
 	var ?height:Float;
 	

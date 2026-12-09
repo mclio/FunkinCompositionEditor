@@ -23,35 +23,40 @@ class UIInterfaceParser
 				type: split[0],
 			};
 
-			var xPos:Null<Int> = null;
-			var yPos:Null<Int> = null;
-
-			var widthPos:Null<Int> = null;
-			var heightPos:Null<Int> = null;
-
-			var alignmentPos:Null<Int> = null;
+			var pos = {
+				x: null,
+				y: null,
+				width: null,
+				height: null,
+				alignment: null,
+				colour: null,
+			};
 
 			switch (box.type)
 			{
 				case HFILL_BOX, VFILL_BOX:
-					if (box.type == HFILL_BOX)
-						heightPos = 1;
-					else if (box.type == VFILL_BOX)
-						widthPos = 1;
+					if (box.type == VFILL_BOX)
+						pos.width = 1;
+					else if (box.type == HFILL_BOX)
+						pos.height = 1;
 
-					xPos = 2;
-					yPos = 3;
+					pos.x = 2;
+					pos.y = 3;
 
-					alignmentPos = 4;
+					pos.alignment = 4;
+
+					pos.colour = 5;
 
 				case BOX:
-					widthPos = 1;
-					heightPos = 2;
+					pos.width = 1;
+					pos.height = 2;
 
-					xPos = 3;
-					yPos = 4;
+					pos.x = 3;
+					pos.y = 4;
 
-					alignmentPos = 5;
+					pos.alignment = 5;
+
+					pos.colour = 6;
 
 				default:
 					trace('Unknown UIInterfacePiece type: ${box.type}');
@@ -61,20 +66,18 @@ class UIInterfaceParser
 			if (box == null)
 				continue;
 
-			if (widthPos != null)
-				box.width = Std.parseFloat(split[widthPos]);
-
-			if (heightPos != null)
-				box.height = Std.parseFloat(split[heightPos]);
-
-			if (xPos != null)
-				box.x = Std.parseFloat(split[xPos]);
-
-			if (yPos != null)
-				box.y = Std.parseFloat(split[yPos]);
-
-			if (alignmentPos != null)
-				box.alignment = split[alignmentPos];
+			if (pos.width != null)
+				box.width = Std.parseFloat(split[pos.width]);
+			if (pos.height != null)
+				box.height = Std.parseFloat(split[pos.height]);
+			if (pos.x != null)
+				box.x = Std.parseFloat(split[pos.x]);
+			if (pos.y != null)
+				box.y = Std.parseFloat(split[pos.y]);
+			if (pos.alignment != null)
+				box.alignment = split[pos.alignment];
+			if (pos.colour != null)
+				box.colour = split[pos.colour];
 
 			trace('${box.type} piece : $box');
 			pieces.push(box);
