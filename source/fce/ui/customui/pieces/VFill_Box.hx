@@ -9,14 +9,17 @@ class VFill_Box extends Box
 	{
 		if (data == null || data.width == null)
 		{
-            'Data Missing'.logOn(data == null);
-            'VFill Box Height Missing'.logOn(data.height == null);
+			'Data Missing'.logOn(data == null);
+			'VFill Box Height Missing'.logOn(data.height == null);
 
 			destroy();
 			return;
 		}
 
-		data.height = FlxG.height;
+		if (data.y != null && data.y < 0)
+			data.y = 0;
+
+		data.height = FlxG.height - (data.y ?? 0);
 
 		super.createAsset(data);
 	}

@@ -9,14 +9,17 @@ class HFill_Box extends Box
 	{
 		if (data == null || data.height == null)
 		{
-            'Data Missing'.logOn(data == null);
-            'HFill Box Height Missing'.logOn(data.height == null);
+			'Data Missing'.logOn(data == null);
+			'HFill Box Height Missing'.logOn(data.height == null);
 
 			destroy();
 			return;
 		}
 
-		data.width = FlxG.width;
+		if (data.x != null && data.x < 0)
+			data.x = 0;
+
+		data.width = FlxG.width - (data.x ?? 0);
 
 		super.createAsset(data);
 	}

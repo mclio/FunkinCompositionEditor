@@ -11,11 +11,11 @@ typedef UIInterfacePieceData =
 	
 	var ?colour:String;
 
-	var ?width:Float;
-	var ?height:Float;
+	var ?width:Null<Float>;
+	var ?height:Null<Float>;
 	
-	var ?x:Float;
-	var ?y:Float;
+	var ?x:Null<Float>;
+	var ?y:Null<Float>;
 
 	var ?alignment:UIIPieceAlignment;
 }
