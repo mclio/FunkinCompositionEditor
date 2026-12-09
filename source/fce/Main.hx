@@ -12,8 +12,6 @@ class Main extends FlxGame
 
 	override function create(_:Event)
 	{
-		FCEAssets.getAllTexts();
-
 		super.create(_);
 	}
 }
